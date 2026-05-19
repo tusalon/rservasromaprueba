@@ -1,6 +1,6 @@
 // sw.js - Service Worker para RservasRomaPrueba
 
-const CACHE_NAME = 'rservasromaprueba-v3';
+const CACHE_NAME = 'rservasromaprueba-v4-clean-install';
 const urlsToCache = [
   './',
   './index.html',
