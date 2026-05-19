@@ -1,24 +1,24 @@
 // sw.js - Service Worker para RservasRomaPrueba
 
-const CACHE_NAME = 'rservasromaprueba-v1';
+const CACHE_NAME = 'rservasromaprueba-v2';
 const urlsToCache = [
-  '/rservasromaprueba/',
-  '/rservasromaprueba/index.html',
-  '/rservasromaprueba/admin.html',
-  '/rservasromaprueba/admin-login.html',
-  '/rservasromaprueba/calendar.html',
-  '/rservasromaprueba/setup-wizard.html',
-  '/rservasromaprueba/editar-negocio.html',
-  '/rservasromaprueba/manifest.json',
-  '/rservasromaprueba/icons/icon-72x72.png',
-  '/rservasromaprueba/icons/icon-96x96.png',
-  '/rservasromaprueba/icons/icon-128x128.png',
-  '/rservasromaprueba/icons/icon-144x144.png',
-  '/rservasromaprueba/icons/icon-152x152.png',
-  '/rservasromaprueba/icons/icon-192x192.png',
-  '/rservasromaprueba/icons/icon-384x384.png',
-  '/rservasromaprueba/icons/icon-512x512.png'
-];
+  './',
+  './index.html',
+  './admin.html',
+  './admin-login.html',
+  './calendar.html',
+  './setup-wizard.html',
+  './editar-negocio.html',
+  './manifest.json',
+  './icons/icon-72x72.png',
+  './icons/icon-96x96.png',
+  './icons/icon-128x128.png',
+  './icons/icon-144x144.png',
+  './icons/icon-152x152.png',
+  './icons/icon-192x192.png',
+  './icons/icon-384x384.png',
+  './icons/icon-512x512.png'
+].map(url => new URL(url, self.registration.scope).toString());
 
 // ============================================
 // INSTALACIÓN
@@ -109,7 +109,7 @@ self.addEventListener('fetch', event => {
           }
           // Si no hay cache y es imagen, devolver icon por defecto
           if (event.request.url.match(/\.(jpg|jpeg|png|gif|svg|webp)$/)) {
-            return caches.match('/rservasromaprueba/icons/icon-192x192.png');
+            return caches.match(new URL('./icons/icon-192x192.png', self.registration.scope).toString());
           }
           return new Response('Error de red', { status: 408 });
         });
